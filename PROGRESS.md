@@ -12,6 +12,13 @@
 - Ainda não configurada engine; não existe cena 3D, lógica de jogo, multiplayer, bots ou build mobile.
 - Não houve teste de renderização ou inspeção de capturas de execução nesta sessão.
 
+## 2026-12-17 — Primeiros scripts enviados ao GitHub
+- Criado `.github/workflows/validate-project.yml` com verificação dos documentos e detecção explícita da ausência do projeto Unity.
+- Criados `Assets/Scripts/Environment/NightAtmosphere.cs`, `Assets/Scripts/Player/SurvivorController.cs` e `Assets/Scripts/World/PracaSeteGreybox.cs`.
+- Esses scripts são base técnica inicial: névoa/iluminação, movimento e stamina, e bloco cinza procedural com obelisco/vias. O mapa é placeholder de escala, não arquitetura realista.
+- Não foram compilados pelo Unity nem renderizados. Nenhuma screenshot de gameplay existe ainda.
+- A workflow não afirma que o build do Unity passou; ela detecta se o projeto ainda está ausente.
+
 ## Próximas ações
 1. Transferir os PNGs originais para o repositório, sem modificá-los, e executar o verificador na raiz do projeto.
 2. Definir engine com base em prova técnica mobile e capacidade real do ambiente.
