@@ -1,0 +1,57 @@
+# PLANS.md — Plano de desenvolvimento
+
+## Decisão técnica inicial
+Engine ainda não definida. Não escolher por conveniência antes de comparar opções. Avaliar:
+1. Unreal Engine: fidelidade visual alta, mas risco elevado de custo de renderização e tamanho em mobile; confirmar suporte e pipeline de build iOS/Android.
+2. Unity URP: ecossistema mobile maduro e renderização escalável; avaliar fidelidade, pipeline de assets e multiplayer.
+3. Godot: gratuito e aberto; validar limites de renderização 3D e ecossistema multiplayer para o padrão de qualidade requerido.
+
+A decisão deve registrar versão, renderer, plugins, requisitos mínimos, custo/licenças e prova de build em Android/iOS. Não migrar depois sem decisão documentada.
+
+## Fases
+### F0 — Fundação e auditoria
+- [x] Documentar escopo, critérios e regras de preservação.
+- [x] Importar referências visuais fornecidas sem alteração.
+- [ ] Verificar integridade do pacote e registrar saída.
+- [ ] Confirmar engine e ferramentas de build disponíveis.
+- [ ] Definir identidade original do antagonista e licenças.
+
+### F1 — Vertical slice de qualidade
+- [ ] Projeto engine configurado para mobile.
+- [ ] Um quarteirão jogável com geometria 3D, materiais PBR, iluminação e colisão.
+- [ ] Personagem third-person com animações e câmera funcionais.
+- [ ] Capturas reais de execução e inspeção visual.
+
+### F2 — Mapa e exploração
+- [ ] Base geográfica e topográfica documentada.
+- [ ] Praça Sete, Pampulha e Rua Sapucaí reconstruídas em 3D.
+- [ ] Interiores, portas, esconderijos, navegação, colisões e streaming por região.
+- [ ] Três vistas em execução por mapa e comparação com referências.
+
+### F3 — Gameplay
+- [ ] Stamina, perseguição, lanterna, esconderijos e interação.
+- [ ] Objetivos variados, itens, ferimentos, resgate e áudio espacial.
+- [ ] Bots com navegação e IA comportamental.
+
+### F4 — Multiplayer
+- [ ] Arquitetura servidor/autoritativa e protocolo definidos.
+- [ ] Lobby, salas públicas/privadas, convites e seleção de mapa.
+- [ ] Sorteio de papéis e sincronização entre dois ou mais clientes.
+- [ ] Reconexão, latência, validação anti-cheat básica e testes de carga.
+
+### F5 — Personalização e mobile
+- [ ] Editor de rosto/cabelo/pele/roupa/calçado/acessório.
+- [ ] Persistência local e/ou conta segura.
+- [ ] Controles touch e acessibilidade.
+- [ ] LOD, culling, instancing, compressão e carregamento progressivo.
+- [ ] Presets Low/Medium/High/Ultra e perfil térmico/bateria.
+
+### F6 — Qualidade e publicação
+- [ ] Testes automatizados e manuais.
+- [ ] Builds Android e iOS assináveis.
+- [ ] Testes em dispositivos reais com métricas de FPS, memória, temperatura e bateria.
+- [ ] Auditoria de licenças, privacidade, segurança e conteúdo.
+- [ ] Aprovação visual final pelo usuário.
+
+## Critérios de conclusão
+O jogo só pode ser chamado de final quando mapas, gameplay, multiplayer real, bots, personalização e builds mobile passarem pelos critérios acima. Uma demo ou vertical slice deve ser rotulada claramente como tal.
