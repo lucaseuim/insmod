@@ -51,3 +51,11 @@ Nenhuma etapa é concluída sem build/teste observável apropriado. Capturas dev
 - Usar como referência de design (não copiar assets/código): terror assimétrico em sandbox, um assassino contra um grupo de sobreviventes, perseguição furtiva, NPCs civis reativos, alertar autoridades, resgatar moradores e objetivos emergentes no mapa.
 - Preservar a identidade própria do projeto: Belo Horizonte como cenário, antagonista original/adequadamente licenciado e personagens próprios.
 - O jogo de referência é descrito oficialmente como usando Unreal Engine 5 e partidas assimétricas 1v4; isso torna UE5 uma candidata prioritária para a prova de conceito gráfica, mas mobile deve ser validado antes de fechar a escolha.
+
+
+## Entrega via site
+- O objetivo do produto inclui uma versão Web jogável, acessível por link, além de Android/iOS.
+- Não publicar apenas screenshots, trailer, mockup ou página estática dizendo que é jogo. O site precisa carregar uma build realmente interativa.
+- A build Web deve ser testada em navegadores reais; multiplayer exige servidor acessível por TLS/WSS. Não usar sessão local como se fosse multiplayer online.
+- GitHub Pages é apenas hosting estático; não hospedará servidor de partidas. Documentar backend separado e custos/limites antes de liberar partidas públicas.
+- Nunca afirmar "publicado" até confirmar URL pública e realizar teste de jogo nela.
