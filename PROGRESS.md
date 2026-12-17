@@ -58,3 +58,9 @@
 - Ainda não há confirmação de Pages ativado, deployment ou URL live.
 - Página atual é institucional/placeholder; ainda não há WebGL/Unreal/Unity build. O botão de jogar permanece desativado corretamente.
 - Próxima correção: ajustar gatilho do workflow para qualquer branch e validar o deploy pelo GitHub Actions. Partidas online exigirão backend separado.
+
+
+## 2026-12-17 — Corrigindo referência do link do site
+- Criada uma branch convencional `main` a partir do commit atual para que links diretos do GitHub e o workflow de Pages usem uma referência estável.
+- O link anterior apontava para `main/site`, que não existia como referência válida porque o repositório só tinha uma branch com nome não convencional.
+- Próximo passo: validar o conteúdo em `main` e acompanhar a execução do GitHub Pages.
