@@ -44,3 +44,10 @@
 - Consultada a página oficial/loja: descreve sandbox assimétrico 1v4, um jogador como assassino, sobreviventes que alertam autoridades e resgatam moradores, NPCs reativos e Unreal Engine 5. Fonte: https://store.steampowered.com/app/3219630/Halloween/
 - Atualizado AGENTS.md, PLANS.md e README.md: gameplay passa a seguir esse modelo de sandbox assimétrico, preservando Belo Horizonte e identidade própria.
 - UE5 passa a ser candidata prioritária pela referência de qualidade e gameplay; nenhuma engine foi validada em build mobile ainda.
+
+
+## 2026-12-17 — Escopo de publicação confirmado
+- Usuário confirmou que quer que o jogo seja criado e publicado em um site para jogar via navegador.
+- README, PLANS e AGENTS atualizados com entrega Web jogável + builds Android/iOS separadas.
+- Nenhum site foi publicado nesta sessão: ainda não existe build Web executável, cena Unity/Unreal compilada ou backend multiplayer.
+- GitHub Pages pode servir arquivos estáticos de uma build Web, mas hospedagem do servidor multiplayer é componente separado.
