@@ -30,3 +30,10 @@
 - Imagens de referência dos mapas são conceituais, não fotos nem levantamentos geográficos.
 - O pacote visual não contém engine, código 3D ou cenário jogável.
 - Qualidade de referência GTA V é uma meta estética; desempenho mobile e hardware disponível podem impor compromissos que devem ser medidos, não presumidos.
+
+
+## 2026-12-17 — Reforço de direção artística
+- Usuário reiterou que o requisito é gráfico 3D realista.
+- Atualizado AGENTS.md para tornar o realismo cinematográfico obrigatório e limitar blockout a uso técnico interno.
+- Atualizado PLANS.md com gate visual de aprovação para o primeiro vertical slice.
+- Sem alteração de engine ou alegação de captura executável; a aparência final ainda não está implementada/validada.
