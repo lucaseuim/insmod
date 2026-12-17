@@ -13,12 +13,12 @@ A decisão deve registrar versão, renderer, plugins, requisitos mínimos, custo
 - [x] Documentar escopo, critérios e regras de preservação.
 - [x] Validar localmente o pacote de referências (os binários ainda aguardam upload ao GitHub).
 - [ ] Verificar integridade do pacote e registrar saída.
-- [ ] Confirmar engine e ferramentas de build disponíveis.
+- [x] Registrar base estrutural Unity 6000.0.32f1, manifesto de pacotes e cena inicial (ainda sem validação no Editor).\n- [ ] Confirmar engine e ferramentas de build disponíveis.
 - [ ] Definir identidade original do antagonista e licenças.
 
 ### F1 — Vertical slice de qualidade
 - [ ] **Gate visual obrigatório:** não considerar o slice aprovado com primitivas/blockout; exigir personagem humano detalhado, quarteirão com fachadas PBR, iluminação noturna, sombras e reflexos; registrar capturas reais de execução.
-- [ ] Abrir e configurar um projeto Unity 6 com URP e validar Android/iOS.
+- [x] Criar estrutura inicial de projeto Unity 6 com URP e AI Navigation declarados.\n- [ ] Abrir no Editor, resolver pacotes, configurar renderer URP e validar Android/iOS.
 - [x] Criar scripts iniciais de atmosfera, sobrevivente e greybox da Praça Sete.
 - [ ] Um quarteirão jogável com geometria 3D, materiais PBR, iluminação e colisão.
 - [ ] Personagem third-person com animações e câmera funcionais.
