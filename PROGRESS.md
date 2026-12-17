@@ -4,20 +4,22 @@
 - Identificada a conta GitHub conectada e os repositórios acessíveis.
 - `lucaseuim/insmod` e `lucaseuim/lucaseuim` estavam vazios; nenhum projeto anterior para retomar.
 - Selecionado `lucaseuim/insmod` para iniciar a fundação.
-- Recebido ZIP `Belo_Horizonte_Referencias_Codex.zip`: contém três composições conceituais, três recortes por mapa, instruções e verificador de integridade.
-- Recebida imagem PNG de referência do antagonista (186×526, transparência). Ela será guardada separadamente, sem alegar licença comercial de Ghostface.
-- Criados documentos de governança: AGENTS.md, PLANS.md e README.md.
-- Ainda não configurada engine, não existe cena 3D, lógica de jogo, multiplayer, bots ou build mobile.
+- Inspecionado o ZIP `Belo_Horizonte_Referencias_Codex.zip`: três composições conceituais, três recortes por mapa, instruções e verificador.
+- Executado localmente `python3 referencias_bh_codex/scripts/verificar_referencias.py`: OK, seis imagens preservadas.
+- Inspecionada a imagem PNG do antagonista (186×526, transparência); SHA-256 registrado em REFERENCIAS_VISUAIS.md.
+- Criados README.md, AGENTS.md, PLANS.md e REFERENCIAS_VISUAIS.md.
+- **Limitação desta sessão:** o conector GitHub usado não permite transferir diretamente os bytes dos PNGs/ZIPs locais para o repositório. Os binários ainda não estão versionados; o índice registra os nomes, hash e resultado de validação. Não afirmar que o Codex já consegue abrir os PNGs dentro do repositório.
+- Ainda não configurada engine; não existe cena 3D, lógica de jogo, multiplayer, bots ou build mobile.
 - Não houve teste de renderização ou inspeção de capturas de execução nesta sessão.
 
 ## Próximas ações
-1. Adicionar o pacote de referências ao repositório e executar o verificador.
+1. Transferir os PNGs originais para o repositório, sem modificá-los, e executar o verificador na raiz do projeto.
 2. Definir engine com base em prova técnica mobile e capacidade real do ambiente.
 3. Criar projeto base e cena third-person de teste.
 4. Registrar capturas reais e métricas antes de avançar para o mapa completo.
 
 ## Riscos e pendências
-- Ghostface é personagem protegido; autorização/licenciamento necessário para uso comercial. Até então, desenvolver identidade original inspirada no gênero, sem copiar elementos protegidos integralmente.
+- A imagem enviada remete a Ghostface, personagem protegido; autorização/licenciamento necessário para uso comercial. Até então, desenvolver antagonista original sem copiar elementos protegidos integralmente.
 - Imagens de referência dos mapas são conceituais, não fotos nem levantamentos geográficos.
 - O pacote visual não contém engine, código 3D ou cenário jogável.
 - Qualidade de referência GTA V é uma meta estética; desempenho mobile e hardware disponível podem impor compromissos que devem ser medidos, não presumidos.
