@@ -86,3 +86,11 @@
 - Criado docs/DEVELOPMENT_BACKLOG.md com tarefas priorizadas e critérios de evidência.
 - Implementado Assets/Scripts/AI/KillerBrain.cs: FSM Patrol/Investigate/Chase/Search/Return, percepção por cone de visão e linha de visão, memória da última posição vista, investigação de ruídos via NoiseEmitter e navegação por NavMeshAgent com intervalo de re-path.
 - Limite de validação: código enviado ao repositório, mas não compilado nem executado; o repositório ainda não contém projeto Unity/Unreal completo nem editor conectado neste ambiente. Não declarar gameplay funcional até compilar e testar no runtime.
+
+
+## 2026-12-17 — Fundação inicial de projeto Unity adicionada
+- Adicionados metadados Unity 6000.0.32f1 em ProjectSettings/ProjectVersion.txt e manifesto Packages/manifest.json com URP 17.0.3 e AI Navigation 2.0.6.
+- Criada cena inicial Assets/Scenes/PracaSete.unity e registrada em ProjectSettings/EditorBuildSettings.asset.
+- Adicionado .gitignore para artefatos gerados pelo Unity e guia docs/UNITY_PROJECT_SETUP.md.
+- A cena contém câmera, luz direcional, chão e cápsula inicial do sobrevivente. Ainda é uma cena de fundação, sem arte final nem conexões completas dos componentes.
+- Validação pendente: o Editor Unity não está disponível nesta sessão; portanto, resolução real dos pacotes, importação, compilação, bake do NavMesh e execução da cena não foram confirmados.
