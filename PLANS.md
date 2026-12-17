@@ -1,10 +1,10 @@
 # PLANS.md — Plano de desenvolvimento
 
 ## Decisão técnica inicial
-**Hipótese atual: Unity 6 + URP**, para primeira prova mobile. Ainda não validada em compilação ou hardware. Antes da decisão final, comparar:
-1. Unreal Engine: fidelidade visual alta, mas risco elevado de custo de renderização e tamanho em mobile; confirmar suporte e pipeline de build iOS/Android.
-2. Unity URP: ecossistema mobile maduro e renderização escalável; avaliar fidelidade, pipeline de assets e multiplayer.
-3. Godot: gratuito e aberto; validar limites de renderização 3D e ecossistema multiplayer para o padrão de qualidade requerido.
+**Revisão de arquitetura: Unreal Engine 5 passa a ser a candidata prioritária**, pois a referência direta do usuário é Halloween: The Game, cujo material oficial descreve UE5, sandbox de terror e multiplayer assimétrico 1v4. A escolha ainda não está validada para o alvo Android/iOS. Fazer uma prova de build e desempenho mobile antes de congelar a engine. Unity 6 + URP permanece alternativa apenas se a prova UE5 não cumprir os limites mobile.
+1. Unreal Engine 5: candidata prioritária para fidelidade visual, iluminação e pipeline 3D de alto realismo; testar tamanho, memória, temperatura, FPS e build Android/iOS antes de confirmar.
+2. Unity 6 + URP: alternativa caso UE5 não alcance metas mobile.
+3. Godot: somente reconsiderar se as duas opções anteriores forem inviáveis.
 
 A decisão deve registrar versão, renderer, plugins, requisitos mínimos, custo/licenças e prova de build em Android/iOS. Não migrar depois sem decisão documentada.
 
