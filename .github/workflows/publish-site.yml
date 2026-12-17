@@ -2,7 +2,7 @@ name: Publish project site
 
 on:
   push:
-    branches: ["main", "master"]
+    branches: ["**"]
     paths:
       - "site/**"
       - ".github/workflows/publish-site.yml"
