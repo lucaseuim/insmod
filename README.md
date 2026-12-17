@@ -2,7 +2,7 @@
 
 Jogo de terror e sobrevivência multiplayer em terceira pessoa para Android e iOS. A direção visual desejada é realismo 3D cinematográfico, com mapas inspirados em locais reais de Belo Horizonte.
 
-> **Estado atual:** fundação documental e referências visuais adicionadas. Ainda não há jogo executável, engine configurada, multiplayer funcional ou build mobile validada.
+> **Estado atual:** fundação documental e scripts iniciais para Unity adicionados. Ainda não existe projeto Unity completo, cena executável, multiplayer funcional ou build mobile validada.
 
 ## Direção do projeto
 - Mapas: Praça Sete, Pampulha e Rua Sapucaí.
@@ -15,10 +15,10 @@ Jogo de terror e sobrevivência multiplayer em terceira pessoa para Android e iO
 - `PLANS.md`: arquitetura, fases e critérios de aceitação.
 - `PROGRESS.md`: histórico verificável e pendências.
 - `referencias_bh_codex/`: pacote visual e seu verificador de integridade.
-- `art_references/`: referência separada do antagonista.
+- `Assets/Scripts/`: primeiros scripts de ambiente, controle do sobrevivente e greybox.
 
 ## Próxima etapa técnica
-Escolher e configurar uma engine mobile 3D após validar pipeline, licenças, build Android/iOS e capacidade real do ambiente de desenvolvimento. A referência de qualidade é alta; não declarar equivalência gráfica ao GTA V sem avaliação visual e testes em hardware.
+A hipótese inicial é Unity URP, pendente de abrir/compilar no Editor e validar builds Android/iOS. Não declarar a escolha como validada antes dos testes. A referência de qualidade é alta; não declarar equivalência gráfica ao GTA V sem avaliação visual e testes em hardware.
 
 ## Verificação das referências
 ```bash
