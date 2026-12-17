@@ -59,3 +59,9 @@ Nenhuma etapa é concluída sem build/teste observável apropriado. Capturas dev
 - A build Web deve ser testada em navegadores reais; multiplayer exige servidor acessível por TLS/WSS. Não usar sessão local como se fosse multiplayer online.
 - GitHub Pages é apenas hosting estático; não hospedará servidor de partidas. Documentar backend separado e custos/limites antes de liberar partidas públicas.
 - Nunca afirmar "publicado" até confirmar URL pública e realizar teste de jogo nela.
+
+
+## Habilidades de desenvolvimento (Agent Skills)
+Para qualquer tarefa de desenvolvimento do jogo, carregue primeiro `.agents/skills/router/SKILL.md` e siga a habilidade indicada por ele. Não escolha nem migre de engine sem evidência no projeto. O código atual em `Assets/Scripts` sugere Unity, mas confirme a existência e a versão do projeto Unity antes de usar APIs específicas. Habilidades selecionadas estão em `.agents/skills/`: Game Loop, Unity C#, Input System, Physics, NavMesh, Build Pipeline, Game Visuals, Game AI, Game Feel, Level Design e Performance Optimization. Leia o arquivo `SKILL.md` pertinente antes de cada tarefa; carregue apenas as habilidades necessárias.
+
+Fonte: [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills), licença Apache-2.0. Esta é uma seleção curada, não a instalação integral das 82 habilidades. A integração adiciona instruções e arquivos ao repositório; não instala novas capacidades dentro do ChatGPT.
