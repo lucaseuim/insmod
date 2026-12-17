@@ -57,3 +57,14 @@ A decisão deve registrar versão, renderer, plugins, requisitos mínimos, custo
 
 ## Critérios de conclusão
 O jogo só pode ser chamado de final quando mapas, gameplay, multiplayer real, bots, personalização e builds mobile passarem pelos critérios acima. Uma demo ou vertical slice deve ser rotulada claramente como tal.
+
+
+## F7 — Versão Web e publicação no site
+- [ ] Criar build Web jogável da vertical slice (não apenas página promocional).
+- [ ] Implementar controles de teclado/mouse e suporte touch responsivo.
+- [ ] Configurar carregamento, tela inicial, opções gráficas e compatibilidade dos navegadores.
+- [ ] Definir hosting e domínio; GitHub Pages pode hospedar a página e os artefatos estáticos, desde que o tamanho e a tecnologia sejam compatíveis.
+- [ ] Integrar multiplayer online real com backend acessível pela Web, TLS/WSS e autenticação segura.
+- [ ] Testar a build em navegadores desktop e mobile, incluindo carregamento, latência, desconexão e uma partida com dois clientes.
+- [ ] Publicar link público somente após validação.
+- [ ] Manter builds Android/iOS separadas, com testes em dispositivos reais.
