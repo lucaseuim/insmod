@@ -8,7 +8,7 @@ Jogo de terror e sobrevivência multiplayer em terceira pessoa para Android e iO
 - Mapas: Praça Sete, Pampulha e Rua Sapucaí.
 - Perspectiva: terceira pessoa; terror assimétrico de assassino contra sobreviventes.
 - Alvos: Android e iOS, qualidade gráfica escalável.
-- Referências visuais preservadas em `referencias_bh_codex/`; personagem de referência em `art_references/antagonist_reference.png`.
+- Referências visuais preservadas em `referencias_bh_codex/`; personagem de referência em `REFERENCIAS_VISUAIS.md` (índice da imagem recebida; binário ainda pendente de transferência).
 
 ## Estrutura
 - `AGENTS.md`: regras obrigatórias de desenvolvimento e preservação visual.
