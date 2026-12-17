@@ -64,3 +64,9 @@
 - Criada uma branch convencional `main` a partir do commit atual para que links diretos do GitHub e o workflow de Pages usem uma referência estável.
 - O link anterior apontava para `main/site`, que não existia como referência válida porque o repositório só tinha uma branch com nome não convencional.
 - Próximo passo: validar o conteúdo em `main` e acompanhar a execução do GitHub Pages.
+
+
+## 2026-12-17 — Correção de ativação do GitHub Pages
+- Diagnóstico do log confirmou erro `Get Pages site failed / Not Found`: o GitHub Pages ainda não estava habilitado no repositório.
+- Atualizado o workflow para usar `actions/configure-pages@v5` com `enablement: true`, solicitando habilitação automática no primeiro deploy.
+- O site permanece uma página de apresentação; não é ainda o jogo 3D jogável.
