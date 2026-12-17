@@ -78,3 +78,11 @@
 - Auditoria do repositório confirmou que ainda não há projeto de engine completo: não existe `*.uproject`, `ProjectSettings/ProjectVersion.txt`, cenas/níveis ou configuração de pacotes. Há apenas scripts C# iniciais em `Assets/Scripts`.
 - Portanto, não é tecnicamente correto afirmar que já existe build executável ou screenshot real. A escolha entre Unreal e Unity continua pendente de prova técnica no ambiente de desenvolvimento; os scripts Unity existentes não bastam para validar a engine.
 - Próximo bloqueio real: disponibilizar/confirmar um ambiente com editor e build de engine para criar e testar a fatia, em vez de fabricar uma página ou imagem que pareça jogo pronto.
+
+
+## 2026-12-17 — Continuidade e primeiro módulo de IA do antagonista
+- Adicionada regra permanente em AGENTS.md para priorizar entregas concretas e evitar diagnósticos repetidos.
+- Reforçado o workflow validate-project.yml para verificar documentação e arquivos de habilidades, além de identificar explicitamente a ausência de metadados de engine.
+- Criado docs/DEVELOPMENT_BACKLOG.md com tarefas priorizadas e critérios de evidência.
+- Implementado Assets/Scripts/AI/KillerBrain.cs: FSM Patrol/Investigate/Chase/Search/Return, percepção por cone de visão e linha de visão, memória da última posição vista, investigação de ruídos via NoiseEmitter e navegação por NavMeshAgent com intervalo de re-path.
+- Limite de validação: código enviado ao repositório, mas não compilado nem executado; o repositório ainda não contém projeto Unity/Unreal completo nem editor conectado neste ambiente. Não declarar gameplay funcional até compilar e testar no runtime.
