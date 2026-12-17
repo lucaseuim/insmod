@@ -1,7 +1,7 @@
 # PLANS.md — Plano de desenvolvimento
 
 ## Decisão técnica inicial
-Engine ainda não definida. Não escolher por conveniência antes de comparar opções. Avaliar:
+**Hipótese atual: Unity 6 + URP**, para primeira prova mobile. Ainda não validada em compilação ou hardware. Antes da decisão final, comparar:
 1. Unreal Engine: fidelidade visual alta, mas risco elevado de custo de renderização e tamanho em mobile; confirmar suporte e pipeline de build iOS/Android.
 2. Unity URP: ecossistema mobile maduro e renderização escalável; avaliar fidelidade, pipeline de assets e multiplayer.
 3. Godot: gratuito e aberto; validar limites de renderização 3D e ecossistema multiplayer para o padrão de qualidade requerido.
@@ -11,13 +11,14 @@ A decisão deve registrar versão, renderer, plugins, requisitos mínimos, custo
 ## Fases
 ### F0 — Fundação e auditoria
 - [x] Documentar escopo, critérios e regras de preservação.
-- [x] Importar referências visuais fornecidas sem alteração.
+- [x] Validar localmente o pacote de referências (os binários ainda aguardam upload ao GitHub).
 - [ ] Verificar integridade do pacote e registrar saída.
 - [ ] Confirmar engine e ferramentas de build disponíveis.
 - [ ] Definir identidade original do antagonista e licenças.
 
 ### F1 — Vertical slice de qualidade
-- [ ] Projeto engine configurado para mobile.
+- [ ] Abrir e configurar um projeto Unity 6 com URP e validar Android/iOS.
+- [x] Criar scripts iniciais de atmosfera, sobrevivente e greybox da Praça Sete.
 - [ ] Um quarteirão jogável com geometria 3D, materiais PBR, iluminação e colisão.
 - [ ] Personagem third-person com animações e câmera funcionais.
 - [ ] Capturas reais de execução e inspeção visual.
