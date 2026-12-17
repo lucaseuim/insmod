@@ -35,3 +35,12 @@ Regiões: Praça Sete (obelisco e cruzamento Amazonas/Afonso Pena), Pampulha (La
 
 ## Critérios de qualidade
 Nenhuma etapa é concluída sem build/teste observável apropriado. Capturas devem vir diretamente da execução e ser guardadas fora da pasta de referências. Para cada mapa, exigir três pontos de vista, colisões, navegação, marcos arquitetônicos e comparação com referências. Para multiplayer, provar dois clientes em rede. Para mobile, testar aparelhos físicos ou emuladores claramente identificados e registrar limites.
+
+
+## Requisito visual reforçado — obrigatório
+- A meta de arte final é realismo 3D cinematográfico, com referência de qualidade GTA V; não é uma meta substituível por low-poly, toon ou blocos.
+- Greybox/primitivas são permitidos apenas como ferramenta interna temporária para validar escala, colisão e fluxo. Não publicar nem mostrar como resultado visual final.
+- Antes de aprovar cada mapa, exigir fachadas e interiores com geometria arquitetônica, materiais PBR, iluminação fisicamente plausível, reflexos, sombras, chuva/neblina quando apropriado e vegetação/elementos urbanos reconhecíveis.
+- Personagens finais devem usar modelos humanos detalhados, proporções naturais, rostos/cabelos/roupas de qualidade e animações capturadas ou cuidadosamente ajustadas.
+- Avaliar o resultado por screenshots capturadas diretamente no Unity em execução; cada imagem deve identificar build, dispositivo/perfil gráfico e resolução. Conceitos e renders offline devem ser rotulados como tais.
+- No mobile, usar LOD, streaming, occlusion culling, iluminação adaptativa e escalabilidade de materiais/efeitos para preservar a direção realista. Nunca declarar equivalência gráfica com GTA V sem comparação e medição.
