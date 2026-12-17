@@ -17,6 +17,7 @@ A decisão deve registrar versão, renderer, plugins, requisitos mínimos, custo
 - [ ] Definir identidade original do antagonista e licenças.
 
 ### F1 — Vertical slice de qualidade
+- [ ] **Gate visual obrigatório:** não considerar o slice aprovado com primitivas/blockout; exigir personagem humano detalhado, quarteirão com fachadas PBR, iluminação noturna, sombras e reflexos; registrar capturas reais de execução.
 - [ ] Abrir e configurar um projeto Unity 6 com URP e validar Android/iOS.
 - [x] Criar scripts iniciais de atmosfera, sobrevivente e greybox da Praça Sete.
 - [ ] Um quarteirão jogável com geometria 3D, materiais PBR, iluminação e colisão.
