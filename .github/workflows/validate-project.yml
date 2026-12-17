@@ -1,4 +1,4 @@
-name: Project validation
+name: Validate game repository
 
 on:
   push:
@@ -6,41 +6,47 @@ on:
   pull_request:
   workflow_dispatch:
 
-jobs:
-  references:
-    name: Validate reference package
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Check reference verifier is present
-        run: |
-          if [ -f referencias_bh_codex/scripts/verificar_referencias.py ]; then
-            python3 referencias_bh_codex/scripts/verificar_referencias.py
-          else
-            echo "::notice::Reference package not transferred yet; skipping."
-          fi
-      - name: Ensure project governance files exist
-        run: |
-          test -f AGENTS.md
-          test -f PLANS.md
-          test -f PROGRESS.md
-          test -f README.md
+permissions:
+  contents: read
 
-  unity-build:
-    name: Unity project build (when project exists)
+jobs:
+  validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Detect Unity project
-        id: detect
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate required project documents
         shell: bash
         run: |
-          if [ -f ProjectSettings/ProjectVersion.txt ]; then
-            echo "present=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "present=false" >> "$GITHUB_OUTPUT"
-          fi
-      - name: Explain pending Unity build
-        if: steps.detect.outputs.present == 'false'
+          set -euo pipefail
+          for file in AGENTS.md PLANS.md PROGRESS.md README.md docs/VERTICAL_SLICE_01.md; do
+            test -s "$file" || { echo "::error file=$file::Missing or empty required file"; exit 1; }
+          done
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          files = [
+              Path("AGENTS.md"), Path("PLANS.md"), Path("PROGRESS.md"),
+              Path("README.md"), Path("docs/VERTICAL_SLICE_01.md")
+          ]
+          for path in files:
+              text = path.read_text(encoding="utf-8")
+              if "\x00" in text:
+                  raise SystemExit(f"Binary NUL byte found in {path}")
+          skills = list(Path(".agents/skills").rglob("SKILL.md"))
+          if len(skills) < 10:
+              raise SystemExit(f"Expected curated skill files; found {len(skills)}")
+          for skill in skills:
+              content = skill.read_text(encoding="utf-8")
+              if not re.search(r"(?m)^name:\s*\S+", content):
+                  raise SystemExit(f"Missing skill name in {skill}")
+          print(f"Validated {len(files)} project documents and {len(skills)} skill files.")
+          PY
+      - name: Report engine project status
+        shell: bash
         run: |
-          echo "::notice::No Unity project found yet. Build is intentionally not reported as passed."
+          if find . -maxdepth 4 -type f \( -name '*.uproject' -o -path '*/ProjectSettings/ProjectVersion.txt' \) -print -quit | grep -q .; then
+            echo "Engine project metadata found; build validation still requires its editor/toolchain."
+          else
+            echo "::notice::No Unreal .uproject or Unity ProjectVersion.txt found. This workflow does not claim the game can be built."
+          fi
