@@ -51,3 +51,10 @@
 - README, PLANS e AGENTS atualizados com entrega Web jogável + builds Android/iOS separadas.
 - Nenhum site foi publicado nesta sessão: ainda não existe build Web executável, cena Unity/Unreal compilada ou backend multiplayer.
 - GitHub Pages pode servir arquivos estáticos de uma build Web, mas hospedagem do servidor multiplayer é componente separado.
+
+## 2026-12-17 — Revisão da publicação do site
+- Confirmado que a conta consegue ler e escrever no repositório e que os arquivos HTML/CSS/JS estão presentes.
+- A API informa uma branch padrão com nome não convencional. A workflow de publicação anterior escutava somente main e master; portanto, não havia evidência de que disparasse nessa branch.
+- Ainda não há confirmação de Pages ativado, deployment ou URL live.
+- Página atual é institucional/placeholder; ainda não há WebGL/Unreal/Unity build. O botão de jogar permanece desativado corretamente.
+- Próxima correção: ajustar gatilho do workflow para qualquer branch e validar o deploy pelo GitHub Actions. Partidas online exigirão backend separado.
