@@ -44,3 +44,10 @@ Nenhuma etapa é concluída sem build/teste observável apropriado. Capturas dev
 - Personagens finais devem usar modelos humanos detalhados, proporções naturais, rostos/cabelos/roupas de qualidade e animações capturadas ou cuidadosamente ajustadas.
 - Avaliar o resultado por screenshots capturadas diretamente no Unity em execução; cada imagem deve identificar build, dispositivo/perfil gráfico e resolução. Conceitos e renders offline devem ser rotulados como tais.
 - No mobile, usar LOD, streaming, occlusion culling, iluminação adaptativa e escalabilidade de materiais/efeitos para preservar a direção realista. Nunca declarar equivalência gráfica com GTA V sem comparação e medição.
+
+
+## Referência de gameplay: Halloween: The Game
+- O usuário especificou que a referência principal de gameplay é **Halloween: The Game**, da IllFonic, não apenas os filmes Halloween.
+- Usar como referência de design (não copiar assets/código): terror assimétrico em sandbox, um assassino contra um grupo de sobreviventes, perseguição furtiva, NPCs civis reativos, alertar autoridades, resgatar moradores e objetivos emergentes no mapa.
+- Preservar a identidade própria do projeto: Belo Horizonte como cenário, antagonista original/adequadamente licenciado e personagens próprios.
+- O jogo de referência é descrito oficialmente como usando Unreal Engine 5 e partidas assimétricas 1v4; isso torna UE5 uma candidata prioritária para a prova de conceito gráfica, mas mobile deve ser validado antes de fechar a escolha.
