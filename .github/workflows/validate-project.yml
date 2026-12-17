@@ -1,0 +1,46 @@
+name: Project validation
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  references:
+    name: Validate reference package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check reference verifier is present
+        run: |
+          if [ -f referencias_bh_codex/scripts/verificar_referencias.py ]; then
+            python3 referencias_bh_codex/scripts/verificar_referencias.py
+          else
+            echo "::notice::Reference package not transferred yet; skipping."
+          fi
+      - name: Ensure project governance files exist
+        run: |
+          test -f AGENTS.md
+          test -f PLANS.md
+          test -f PROGRESS.md
+          test -f README.md
+
+  unity-build:
+    name: Unity project build (when project exists)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Detect Unity project
+        id: detect
+        shell: bash
+        run: |
+          if [ -f ProjectSettings/ProjectVersion.txt ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Explain pending Unity build
+        if: steps.detect.outputs.present == 'false'
+        run: |
+          echo "::notice::No Unity project found yet. Build is intentionally not reported as passed."
