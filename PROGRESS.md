@@ -37,3 +37,10 @@
 - Atualizado AGENTS.md para tornar o realismo cinematográfico obrigatório e limitar blockout a uso técnico interno.
 - Atualizado PLANS.md com gate visual de aprovação para o primeiro vertical slice.
 - Sem alteração de engine ou alegação de captura executável; a aparência final ainda não está implementada/validada.
+
+
+## 2026-12-17 — Referência de gameplay esclarecida
+- Usuário esclareceu que a inspiração é **Halloween: The Game**.
+- Consultada a página oficial/loja: descreve sandbox assimétrico 1v4, um jogador como assassino, sobreviventes que alertam autoridades e resgatam moradores, NPCs reativos e Unreal Engine 5. Fonte: https://store.steampowered.com/app/3219630/Halloween/
+- Atualizado AGENTS.md, PLANS.md e README.md: gameplay passa a seguir esse modelo de sandbox assimétrico, preservando Belo Horizonte e identidade própria.
+- UE5 passa a ser candidata prioritária pela referência de qualidade e gameplay; nenhuma engine foi validada em build mobile ainda.
