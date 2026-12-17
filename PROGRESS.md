@@ -70,3 +70,11 @@
 - Diagnóstico do log confirmou erro `Get Pages site failed / Not Found`: o GitHub Pages ainda não estava habilitado no repositório.
 - Atualizado o workflow para usar `actions/configure-pages@v5` com `enablement: true`, solicitando habilitação automática no primeiro deploy.
 - O site permanece uma página de apresentação; não é ainda o jogo 3D jogável.
+
+
+## 2026-12-17 — Integração de habilidades e definição da primeira fatia jogável
+- Adicionadas 12 habilidades selecionadas do repositório awesome-gamedev-agent-skills em `.agents/skills/` e ligada a leitura do roteador no AGENTS.md.
+- Criado `docs/VERTICAL_SLICE_01.md` com o primeiro loop jogável: Praça Sete, sobrevivente, antagonista com patrulha/investigação/perseguição, stamina, esconderijo e objetivo de fuga.
+- Auditoria do repositório confirmou que ainda não há projeto de engine completo: não existe `*.uproject`, `ProjectSettings/ProjectVersion.txt`, cenas/níveis ou configuração de pacotes. Há apenas scripts C# iniciais em `Assets/Scripts`.
+- Portanto, não é tecnicamente correto afirmar que já existe build executável ou screenshot real. A escolha entre Unreal e Unity continua pendente de prova técnica no ambiente de desenvolvimento; os scripts Unity existentes não bastam para validar a engine.
+- Próximo bloqueio real: disponibilizar/confirmar um ambiente com editor e build de engine para criar e testar a fatia, em vez de fabricar uma página ou imagem que pareça jogo pronto.
