@@ -124,3 +124,10 @@
 - O mapa atual é um canvas abstrato com setores de jogo, não um mapa geográfico real de bairros de Belo Horizonte. Os nomes/setores são rótulos provisórios e precisam ser substituídos por polígonos reais quando o mapa urbano for integrado.
 - Limitação importante: a lógica está no protótipo local e usa um único sobrevivente simulado. Não identifica outros jogadores reais na sala P2P, pois a sincronização de posição multiplayer ainda não existe. Habilidades também ainda não são transmitidas pela rede.
 - Alteração não testada em sessão de navegador com vários clientes; os cinco minutos são medidos pelo tempo decorrido da aba em execução.
+
+
+## 2026-12-18 — Primeiro ataque causa ferimento e permite fuga com kit médico
+- O primeiro contato com o assassino agora fere o sobrevivente em vez de encerrar imediatamente a partida: há recuo, perda de fôlego e velocidade de movimento reduzida.
+- Foi adicionado um kit médico coletável no mapa. Depois de coletá-lo, o jogador pode tocar em “Usar kit médico” para tratar o ferimento e continuar a fuga.
+- Um novo ataque depois do primeiro ferimento ainda captura o sobrevivente; há um breve intervalo de proteção para evitar colisões repetidas no mesmo instante.
+- O kit é consumível e único nesta versão de demonstração. O comportamento ainda é local e não está sincronizado entre os participantes da sala online.
