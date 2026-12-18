@@ -156,3 +156,11 @@
 - A seleção de espectador agora centraliza o mapa 2D no sobrevivente escolhido, além de destacá-lo visualmente.
 - O anfitrião preserva estados de eliminação/ferimento ao receber atualizações posteriores do cliente, evitando que uma mensagem de movimento reative um jogador eliminado.
 - Limitações: esta é uma primeira sincronização experimental, ainda sem servidor dedicado, interpolação de rede, validação antitrapaça, física determinística ou testes de carga. Colisões e eventos ainda não cobrem todos os casos (incluindo todos os poderes e a lógica completa do assassino). A partida requer teste real com dois ou mais dispositivos antes de ser considerada estável.
+
+
+
+## 2026-12-18 — Câmera 3D experimental do modo espectador
+- A visualização Three.js do Cine Theatro Brasil agora alterna para uma arena 3D simplificada quando o espectador seleciona um sobrevivente.
+- Os jogadores recebidos pela sala são representados por avatares 3D provisórios; o selecionado recebe um marcador e a câmera acompanha sua posição com suavização. O usuário pode arrastar a tela para orbitar a câmera.
+- Ao sair do modo espectador, a visualização retorna ao modelo 3D do Cine Theatro Brasil.
+- Limitações: os avatares são cápsulas provisórias, não personagens animados; o cenário é uma arena de blocos, não a cidade final; a posição depende do snapshot P2P experimental e não há interpolação de movimento de alta qualidade. Ainda precisa de teste em dispositivos reais com dois ou mais clientes.
