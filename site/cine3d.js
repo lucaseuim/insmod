@@ -25,6 +25,20 @@ if(canvas){
  const ground=new THREE.Mesh(new THREE.PlaneGeometry(80,80),mat('#151d1c'));ground.rotation.x=-Math.PI/2;ground.position.y=-.05;ground.receiveShadow=true;scene.add(ground);
  box(16,.18,12,mat('#343a35'),0,.02,0,scene);
  for(const x of [-8,8]){box(.12,4,.12,black,x,2,5,scene);const lamp=new THREE.PointLight(0xffca79,18,9);lamp.position.set(x,4.1,5);scene.add(lamp)}
+
+ // Arena 3D usada também como câmera de espectador durante partidas online.
+ const spectatorWorld=new THREE.Group();scene.add(spectatorWorld);
+ const arenaFloor=new THREE.Mesh(new THREE.PlaneGeometry(40,30),mat('#17211e'));arenaFloor.rotation.x=-Math.PI/2;arenaFloor.position.y=.02;spectatorWorld.add(arenaFloor);
+ const arenaGrid=new THREE.GridHelper(40,20,0x34483f,0x26362f);arenaGrid.position.y=.04;spectatorWorld.add(arenaGrid);
+ const blockMat=mat('#39443d'),survivorMat=mat('#70c8b1',.45),killerMat=mat('#b94e4e',.42),selectionMat=mat('#e8c778',.35,.25);
+ const blocks=[[-12,-7,5,3],[1,-9,7,3],[10,-1,4,5],[-8,5,5,4],[2,7,8,3]];
+ blocks.forEach(([x,z,w,d])=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,2,d),blockMat);b.position.set(x,1,z);b.castShadow=true;b.receiveShadow=true;spectatorWorld.add(b)});
+ const avatarMap=new Map();let spectatorMode=false,followId='',followTarget=null;
+ function makeAvatar(id,killer=false){const g=new THREE.Group();const body=new THREE.Mesh(new THREE.CapsuleGeometry(.42,.9,4,8),killer?killerMat:survivorMat);body.position.y=.9;body.castShadow=true;g.add(body);const ring=new THREE.Mesh(new THREE.TorusGeometry(.72,.055,8,32),selectionMat);ring.rotation.x=Math.PI/2;ring.position.y=.08;ring.name='selection-ring';g.add(ring);spectatorWorld.add(g);avatarMap.set(id,g);return g}
+ function mapToWorld(x,y){return {x:(x/960-.5)*32,z:(y/540-.5)*22}}
+ function updateSpectatorView(data){spectatorMode=!!data?.active;followId=data?.selectedId||'';if(!spectatorMode){building.visible=true;spectatorWorld.visible=false;return}building.visible=false;spectatorWorld.visible=true;const players=Array.isArray(data.players)?data.players:[];const aliveIds=new Set(players.map(p=>p.id));for(const [id,g] of avatarMap){if(!aliveIds.has(id)){spectatorWorld.remove(g);avatarMap.delete(id)}}players.forEach(p=>{let g=avatarMap.get(p.id);if(!g)g=makeAvatar(p.id,p.role==='ASSASSINO');const pos=mapToWorld(p.x,p.y);g.position.set(pos.x,0,pos.z);g.visible=p.alive!==false;const ring=g.getObjectByName('selection-ring');if(ring)ring.visible=p.id===followId});const selected=players.find(p=>p.id===followId);if(selected){const pos=mapToWorld(selected.x,selected.y);followTarget.set(pos.x,0,pos.z);}}
+ followTarget=new THREE.Vector3(0,0,0);
+ window.addEventListener('bhad-spectator-update',e=>updateSpectatorView(e.detail||{}));
  let dragging=false,px=0,py=0,rot=0,tilt=.12,dist=23;
  canvas.addEventListener('pointerdown',e=>{dragging=true;px=e.clientX;py=e.clientY;canvas.setPointerCapture(e.pointerId)});
  canvas.addEventListener('pointermove',e=>{if(!dragging)return;rot+=(e.clientX-px)*.008;tilt=Math.max(-.1,Math.min(.65,tilt+(e.clientY-py)*.004));px=e.clientX;py=e.clientY});
@@ -32,5 +46,5 @@ if(canvas){
  canvas.addEventListener('wheel',e=>{dist=Math.max(13,Math.min(34,dist+e.deltaY*.025))},{passive:true});
  function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
  new ResizeObserver(resize).observe(canvas);resize();
- function animate(){requestAnimationFrame(animate);if(!dragging)rot+=.0012;camera.position.set(Math.sin(rot)*dist,7+tilt*8,Math.cos(rot)*dist);camera.lookAt(0,5,0);renderer.render(scene,camera)}animate();
+ function animate(){requestAnimationFrame(animate);if(spectatorMode){const desired=new THREE.Vector3(followTarget.x+Math.sin(rot)*10,7+tilt*5,followTarget.z+Math.cos(rot)*10);camera.position.lerp(desired,.09);camera.lookAt(followTarget.x,1,followTarget.z)}else{if(!dragging)rot+=.0012;camera.position.set(Math.sin(rot)*dist,7+tilt*8,Math.cos(rot)*dist);camera.lookAt(0,5,0)}renderer.render(scene,camera)}animate();
 }
