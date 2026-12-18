@@ -131,3 +131,10 @@
 - Foi adicionado um kit médico coletável no mapa. Depois de coletá-lo, o jogador pode tocar em “Usar kit médico” para tratar o ferimento e continuar a fuga.
 - Um novo ataque depois do primeiro ferimento ainda captura o sobrevivente; há um breve intervalo de proteção para evitar colisões repetidas no mesmo instante.
 - O kit é consumível e único nesta versão de demonstração. O comportamento ainda é local e não está sincronizado entre os participantes da sala online.
+
+
+## 2026-12-18 — Janela de vidro quebrável e salto
+- Adicionada uma janela de vidro interativa no mapa da demo 2D. Ao se aproximar, o jogador pode pressionar E no teclado ou tocar no botão contextual.
+- O primeiro salto quebra o vidro e atravessa a abertura, consumindo mais fôlego; depois de quebrada, a janela continua atravessável e o botão permite saltar novamente com custo menor.
+- A colisão da janela bloqueia a passagem enquanto o vidro está intacto e deixa de bloquear após a quebra. A janela volta ao estado intacto ao reiniciar a partida.
+- É uma mecânica experimental local da demo; ainda não sincroniza o estado da janela entre jogadores online e não é uma janela 3D física.
