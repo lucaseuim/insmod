@@ -187,3 +187,10 @@
 - Acrescentados semáforos e placa urbana para reforçar escala e leitura de rua.
 - Continua sendo uma cena procedural estilizada: não usa fotogrametria, texturas fotográficas da Praça Sete nem modelos 3D licenciados de edifícios/personagens. A aparência foi enriquecida, mas ainda não equivale ao screenshot realista de referência.
 - Commit da cena: 95aa5b9fe36659cfeab7362c94db34168f02fa06.
+
+
+## 2026-12-18 — Fachadas e mobiliário urbano 3D
+- Acrescentados detalhes arquitetônicos procedurais nas fachadas: faixas de pavimento, pilastras, sacadas e guarda-corpos, condensadoras de ar e marquises.
+- Adicionadas árvores em canteiros e veículos estacionados modelados proceduralmente para reforçar escala e profundidade da avenida.
+- Esses objetos são geometria procedural, não modelos fotogramétricos ou assets realistas de catálogo. A cena segue como protótipo 3D experimental; a jogabilidade principal ainda não foi migrada integralmente para 3D.
+- Commit da cena: 3a43531d4eaa429e91345bbfd37ee618d7946ac7.
