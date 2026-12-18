@@ -101,3 +101,10 @@
 - Seção de áudio inclui ativação/desativação, controle de volume e sons sintetizados localmente com Web Audio API (ambiente contínuo, efeito ao coletar fusível e efeito ao ser capturado); não depende de arquivos de música externos.
 - Seção de amigos ficou mais destacada com atalhos para criar partida e voltar ao modo solo; mantém o cadastro e sorteio local já existentes.
 - Limitação explícita: ainda não há multiplayer de rede em tempo real, convites sincronizados ou chat de voz entre aparelhos. A sala atual é apenas uma prévia local.
+
+
+## 2026-12-18 — Sala online P2P experimental
+- Substituída a lista de nomes local por fluxo de anfitrião/convidado usando PeerJS e WebRTC DataChannels, com servidor público PeerJS apenas para sinalização.
+- Anfitrião cria sala e compartilha seu ID; amigos informam nome e ID para entrar de outros aparelhos. Lista de participantes atualiza em rede, com limite de cinco jogadores.
+- Anfitrião sorteia o assassino; cada participante recebe somente o próprio papel por mensagem direta.
+- Limitação: isto implementa sala online e sorteio, não sincronização da partida em tempo real. O personagem, inimigo, mapa e objetivos ainda rodam apenas no aparelho local. A conexão depende do serviço público PeerJS e de navegadores compatíveis com WebRTC; requer teste prático em redes/dispositivos distintos.
