@@ -16,3 +16,5 @@
 .medkit-actions{align-items:center;gap:14px}.medkit-actions button:disabled{opacity:.42;cursor:not-allowed}#health-state{color:#f0b2a6}
 
 .window-actions{align-items:center;gap:12px}.window-actions button:disabled{opacity:.4;cursor:not-allowed}
+
+.spectator-section label{display:block;color:#c5d3b7;font-size:11px;letter-spacing:.1em;margin:14px 0 8px}.spectator-section select{width:100%;max-width:420px;background:#080d0e;color:#eef1ed;border:1px solid #45564c;padding:12px;border-radius:4px}.spectator-section[hidden]{display:none}
