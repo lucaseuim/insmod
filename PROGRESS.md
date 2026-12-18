@@ -87,3 +87,10 @@
 - Adicionado ao cenário 2D Canvas um marco art déco estilizado com vitrais verticais iluminados, marquise e letreiro; a área também funciona como obstáculo para movimento e navegação da IA.
 - Reposicionados os fusíveis para evitar que apareçam dentro do edifício.
 - Isto é uma representação 2D simplificada, não um modelo 3D nem uma reprodução arquitetônica fiel. A foto original permanece como referência; não foi incorporada como textura no build.
+
+
+## 2026-12-18 — Primeiro modelo 3D interativo do Cine Theatro Brasil
+- Adicionada seção 3D no site usando Three.js, com geometria procedural: torre curva art déco, embasamento, platibandas, vitrais coloridos verticais, frisos metálicos, marquise, portas e letreiro iluminado.
+- A visualização permite girar o edifício por arrasto e aproximar/afastar com rolagem; o modelo é renderizado em WebGL e carrega Three.js pelo CDN jsDelivr.
+- Trata-se de um modelo 3D estilizado criado a partir da foto de referência, não de uma reconstrução arquitetônica medida nem ainda de uma integração com a arena jogável 2D.
+- A renderização depende de WebGL e conexão ao CDN; ainda precisa ser testada em navegadores/dispositivos reais.
