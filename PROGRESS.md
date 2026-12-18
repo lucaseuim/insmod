@@ -80,3 +80,10 @@
 - Renderização visual limitada a aproximadamente 30 FPS para reduzir carga em celulares; simulação mantém delta de tempo e o cronômetro passou a usar tempo real decorrido.
 - Busca de caminho do perseguidor passou a ser recalculada em intervalo de 450 ms, em vez de dezenas de vezes por segundo.
 - Alterações enviadas ao GitHub; ainda precisam de teste no aparelho/navegador do usuário para medir o ganho real.
+
+
+## 2026-12-18 — Cine Theatro Brasil na Praça Sete (referência do usuário)
+- Usada a foto enviada pelo usuário como referência visual do Cine Theatro Brasil, na Praça Sete.
+- Adicionado ao cenário 2D Canvas um marco art déco estilizado com vitrais verticais iluminados, marquise e letreiro; a área também funciona como obstáculo para movimento e navegação da IA.
+- Reposicionados os fusíveis para evitar que apareçam dentro do edifício.
+- Isto é uma representação 2D simplificada, não um modelo 3D nem uma reprodução arquitetônica fiel. A foto original permanece como referência; não foi incorporada como textura no build.
