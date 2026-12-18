@@ -51,12 +51,33 @@ if(canvas){
  const blockMat=mat('#39443d'),survivorMat=mat('#477c72',.68),killerMat=mat('#842f31',.55),selectionMat=mat('#e8c778',.35,.25);
  const avatarMap=new Map();let spectatorMode=false,followId='',followTarget=null;
  function mapToWorld(x,y){return {x:(x/960-.5)*38,z:(y/540-.5)*22}}
- function makeAvatar(id,isKiller=false){const g=new THREE.Group();const clothing=isKiller?mat('#241d20'):survivorMat,skin=mat('#a77b5b'),shoe=mat('#17191b'),limbs=[];
- const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.34,.72,5,10),clothing);torso.position.y=1.12;torso.castShadow=true;g.add(torso);
- const head=new THREE.Mesh(new THREE.SphereGeometry(.25,16,12),skin);head.position.y=1.82;head.castShadow=true;g.add(head);
- for(const side of [-1,1]){const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.095,.55,4,8),clothing);arm.position.set(side*.43,1.12,0);arm.rotation.z=side*.12;g.add(arm);limbs.push(arm);const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.12,.62,4,8),shoe);leg.position.set(side*.17,.42,0);g.add(leg);limbs.push(leg)}
- const ring=new THREE.Mesh(new THREE.TorusGeometry(.65,.045,8,28),selectionMat);ring.rotation.x=Math.PI/2;ring.position.y=.08;ring.name='selection-ring';g.add(ring);g.userData.limbs=limbs;spectatorWorld.add(g);avatarMap.set(id,g);return g}
- function updateSpectatorView(data){spectatorMode=!!data?.active;followId=data?.selectedId||'';if(!spectatorMode){building.visible=true;spectatorWorld.visible=false;return}building.visible=false;spectatorWorld.visible=true;const players=Array.isArray(data.players)?data.players:[];const aliveIds=new Set(players.map(p=>p.id));for(const [id,g] of avatarMap){if(!aliveIds.has(id)){spectatorWorld.remove(g);avatarMap.delete(id)}}players.forEach(p=>{let g=avatarMap.get(p.id);if(!g)g=makeAvatar(p.id,p.role==='ASSASSINO');const pos=mapToWorld(p.x,p.y);g.position.set(pos.x,0,pos.z);g.visible=p.alive!==false;const ring=g.getObjectByName('selection-ring');if(ring)ring.visible=p.id===followId;g.rotation.y=Math.atan2((p.vx||0),(p.vy||1));});const selected=players.find(p=>p.id===followId);if(selected){const pos=mapToWorld(selected.x,selected.y);followTarget.set(pos.x,0,pos.z);}}
+ function makeAvatar(id,isKiller=false){
+ const g=new THREE.Group(),clothing=isKiller?mat('#21191d',.86):mat('#354d49',.82),shirt=mat(isKiller?'#3b252b':'#536d65'),skin=mat('#a77b5b'),shoe=mat('#17191b',.82),pants=mat('#252b30',.9),limbs=[];
+ const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.34,.72,6,12),clothing);torso.position.y=1.18;torso.castShadow=true;g.add(torso);
+ const chest=new THREE.Mesh(new THREE.BoxGeometry(.48,.46,.32),shirt);chest.position.set(0,1.28,.16);g.add(chest);
+ const neck=new THREE.Mesh(new THREE.CylinderGeometry(.105,.12,.18,10),skin);neck.position.y=1.72;g.add(neck);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.245,18,14),skin);head.position.y=1.96;head.castShadow=true;g.add(head);
+ const hair=new THREE.Mesh(new THREE.SphereGeometry(.255,16,10,0,Math.PI*2,0,Math.PI*.58),mat(isKiller?'#171719':'#29221d'));hair.position.y=2.04;g.add(hair);
+ const face=new THREE.Mesh(new THREE.BoxGeometry(.16,.045,.025),mat('#292321'));face.position.set(0,1.98,.235);g.add(face);
+ const shoulderPivots=[],legPivots=[];
+ for(const side of [-1,1]){
+  const shoulder=new THREE.Group();shoulder.position.set(side*.39,1.48,0);g.add(shoulder);const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.105,.48,5,9),clothing);arm.position.set(side*.025,-.31,0);arm.castShadow=true;shoulder.add(arm);const hand=new THREE.Mesh(new THREE.SphereGeometry(.105,10,8),skin);hand.position.set(side*.025,-.61,.015);shoulder.add(hand);shoulderPivots.push(shoulder);
+  const hip=new THREE.Group();hip.position.set(side*.17,.78,0);g.add(hip);const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.135,.55,5,9),pants);leg.position.y=-.31;leg.castShadow=true;hip.add(leg);const boot=new THREE.Mesh(new THREE.BoxGeometry(.25,.14,.39),shoe);boot.position.set(0,-.62,.075);hip.add(boot);legPivots.push(hip);
+ }
+ const belt=new THREE.Mesh(new THREE.CylinderGeometry(.27,.29,.12,12),shoe);belt.position.y=.82;g.add(belt);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(.65,.045,8,28),selectionMat);ring.rotation.x=Math.PI/2;ring.position.y=.08;ring.name='selection-ring';g.add(ring);
+ g.userData.shoulders=shoulderPivots;g.userData.legs=legPivots;g.userData.phase=Math.random()*6.28;g.userData.speed=0;g.userData.lastX=0;g.userData.lastZ=0;g.userData.isKiller=isKiller;
+ spectatorWorld.add(g);avatarMap.set(id,g);return g
+ }
+ function updateSpectatorView(data){
+ spectatorMode=!!data?.active;followId=data?.selectedId||'';
+ if(!spectatorMode){building.visible=true;spectatorWorld.visible=false;return}
+ building.visible=false;spectatorWorld.visible=true;
+ const players=Array.isArray(data.players)?data.players:[],aliveIds=new Set(players.map(p=>p.id));
+ for(const [id,g] of avatarMap){if(!aliveIds.has(id)){spectatorWorld.remove(g);avatarMap.delete(id)}}
+ players.forEach(p=>{let g=avatarMap.get(p.id);if(!g)g=makeAvatar(p.id,p.role==='ASSASSINO');const pos=mapToWorld(p.x,p.y);const dx=pos.x-g.userData.lastX,dz=pos.z-g.userData.lastZ;const speed=Math.min(1,Math.hypot(dx,dz)*5);g.userData.speed+=(speed-g.userData.speed)*.35;g.userData.lastX=pos.x;g.userData.lastZ=pos.z;g.position.set(pos.x,0,pos.z);g.visible=p.alive!==false;const ring=g.getObjectByName('selection-ring');if(ring)ring.visible=p.id===followId;if(speed>.025)g.rotation.y=Math.atan2(dx,dz)});
+ const selected=players.find(p=>p.id===followId);if(selected){const pos=mapToWorld(selected.x,selected.y);followTarget.set(pos.x,0,pos.z)}
+ }
  followTarget=new THREE.Vector3(0,0,0);
  window.addEventListener('bhad-spectator-update',e=>updateSpectatorView(e.detail||{}));
  let dragging=false,px=0,py=0,rot=0,tilt=.12,dist=23;
@@ -66,5 +87,5 @@ if(canvas){
  canvas.addEventListener('wheel',e=>{dist=Math.max(13,Math.min(34,dist+e.deltaY*.025))},{passive:true});
  function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
  new ResizeObserver(resize).observe(canvas);resize();
- function animate(){requestAnimationFrame(animate);if(spectatorMode){const pos=rain.geometry.attributes.position;for(let i=0;i<rainCount;i++){pos.array[i*3+1]-=.22;if(pos.array[i*3+1]<.15)pos.array[i*3+1]=22}pos.needsUpdate=true;const desired=new THREE.Vector3(followTarget.x+Math.sin(rot)*10,5.4+tilt*5,followTarget.z+Math.cos(rot)*10);camera.position.lerp(desired,.09);camera.lookAt(followTarget.x,1.1,followTarget.z)}else{if(!dragging)rot+=.0012;camera.position.set(Math.sin(rot)*dist,7+tilt*8,Math.cos(rot)*dist);camera.lookAt(0,5,0)}renderer.render(scene,camera)}animate();
+ function animate(){requestAnimationFrame(animate);if(spectatorMode){for(const g of avatarMap.values()){const t=performance.now()*.012+g.userData.phase,amp=g.userData.speed*.72;g.userData.shoulders.forEach((p,i)=>p.rotation.x=Math.sin(t+i*Math.PI)*amp);g.userData.legs.forEach((p,i)=>p.rotation.x=Math.sin(t+i*Math.PI)*amp);g.position.y=Math.abs(Math.sin(t*2))*.035*g.userData.speed}const pos=rain.geometry.attributes.position;for(let i=0;i<rainCount;i++){pos.array[i*3+1]-=.22;if(pos.array[i*3+1]<.15)pos.array[i*3+1]=22}pos.needsUpdate=true;const desired=new THREE.Vector3(followTarget.x+Math.sin(rot)*10,5.4+tilt*5,followTarget.z+Math.cos(rot)*10);camera.position.lerp(desired,.09);camera.lookAt(followTarget.x,1.1,followTarget.z)}else{if(!dragging)rot+=.0012;camera.position.set(Math.sin(rot)*dist,7+tilt*8,Math.cos(rot)*dist);camera.lookAt(0,5,0)}renderer.render(scene,camera)}animate();
 }
