@@ -147,3 +147,12 @@
 - Quando o jogador conectado é capturado ou o tempo acaba, abre-se a área de espectador com seletor de sobreviventes ainda ativos.
 - Limitação desta etapa: trata-se de sincronização de posição/estado de vida para visualização no mapa 2D. A lógica de movimento, assassino, fusíveis, janela, kit médico, cronômetro e vitória ainda não é autoritativa e compartilhada; cada aparelho ainda executa sua própria simulação local. O seletor acompanha a posição recebida, mas não é ainda uma câmera individual 3D nem um multiplayer completo.
 - Não houve teste com múltiplos dispositivos nesta alteração; é necessário validar a conexão P2P em navegadores e redes diferentes antes de considerar esta etapa aprovada.
+
+
+
+## 2026-12-18 — Sincronização inicial da partida entre clientes
+- Ampliado o estado compartilhado enviado pelo anfitrião: posições dos participantes, posição do assassino, coleta dos fusíveis, cronômetro, estado da janela e disponibilidade do kit médico.
+- Convidados enviam seus comandos de movimento ao anfitrião; o anfitrião aplica o movimento remoto e retransmite snapshots da partida. O jogador com papel de assassino controla o perseguidor, enquanto, na ausência de um assassino humano, o perseguidor segue sobreviventes ativos.
+- A seleção de espectador agora centraliza o mapa 2D no sobrevivente escolhido, além de destacá-lo visualmente.
+- O anfitrião preserva estados de eliminação/ferimento ao receber atualizações posteriores do cliente, evitando que uma mensagem de movimento reative um jogador eliminado.
+- Limitações: esta é uma primeira sincronização experimental, ainda sem servidor dedicado, interpolação de rede, validação antitrapaça, física determinística ou testes de carga. Colisões e eventos ainda não cobrem todos os casos (incluindo todos os poderes e a lógica completa do assassino). A partida requer teste real com dois ou mais dispositivos antes de ser considerada estável.
