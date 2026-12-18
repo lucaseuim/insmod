@@ -12,3 +12,5 @@
 .online-form button:disabled{opacity:.42;cursor:not-allowed}.room-roster{overflow-wrap:anywhere}
 
 .killer-skills .actions{margin-top:16px}.killer-skills button:disabled{opacity:.45}
+
+.medkit-actions{align-items:center;gap:14px}.medkit-actions button:disabled{opacity:.42;cursor:not-allowed}#health-state{color:#f0b2a6}
