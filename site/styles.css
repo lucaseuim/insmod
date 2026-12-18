@@ -10,3 +10,5 @@
 .online-form input{display:block;width:100%;margin:0 0 14px;background:#080d0e;border:1px solid #45564c;color:#eef1ed;padding:12px;font:14px ui-monospace,monospace;border-radius:4px}.online-divider{margin:22px 0;color:#8e9c94;font-size:10px;letter-spacing:.15em;border-top:1px solid #35413d;padding-top:18px}.room-roster{margin-top:12px;color:#c5d3b7;font-size:11px;line-height:1.8;overflow-wrap:anywhere}
 
 .online-form button:disabled{opacity:.42;cursor:not-allowed}.room-roster{overflow-wrap:anywhere}
+
+.killer-skills .actions{margin-top:16px}.killer-skills button:disabled{opacity:.45}
