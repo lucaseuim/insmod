@@ -58,3 +58,11 @@
 - Ainda não há confirmação de Pages ativado, deployment ou URL live.
 - Página atual é institucional/placeholder; ainda não há WebGL/Unreal/Unity build. O botão de jogar permanece desativado corretamente.
 - Próxima correção: ajustar gatilho do workflow para qualquer branch e validar o deploy pelo GitHub Actions. Partidas online exigirão backend separado.
+
+ 
+## 2026-12-18 — Demo Web jogável (primeiro loop de jogo)
+- Atualizada a página `site/index.html` para incorporar uma área de jogo com HUD, controles e instruções.
+- Implementado em `site/app.js` um protótipo 2D de navegador: movimento com teclado/toque, colisão com obstáculos, perseguidor que segue o jogador, coleta de três fusíveis, saída, limite de tempo, lanterna e reinício.
+- Atualizado `site/styles.css` para área de jogo responsiva e comandos touch.
+- O protótipo é funcional em canvas 2D, mas não é a versão 3D realista, não contém multiplayer e não foi testado em dispositivo/navegador nesta sessão.
+- Próxima etapa: testar execução real em navegador e então substituir a IA simples por percepção com obstáculos/estados e avançar o mapa 3D após a prova de engine.
