@@ -116,3 +116,11 @@
 - O sorteio agora envia o evento coordenado de início e o papel individual para cada convidado; a interface bloqueia alterações de prontidão após o início.
 - Escopo entregue: coordenação de lobby e evento de início. **Ainda não existe sincronização de posição, física, inimigo, fusíveis, cronômetro ou resultado da partida**; o canvas 2D continua sendo simulação local em cada dispositivo.
 - Não foi possível executar teste real com dois aparelhos/navegadores nesta sessão. O PeerJS depende de conectividade externa e WebRTC.
+
+
+## 2026-12-18 — Habilidades experimentais do assassino e sinal de região
+- Criada seção de habilidades do assassino no protótipo solo: Rastreador destaca uma região temporariamente e Investida aumenta a velocidade do perseguidor por curto período, com recarga.
+- Implementado detector de imobilidade: se o sobrevivente controlado localmente permanecer praticamente no mesmo ponto por cinco minutos, a região/setor correspondente recebe destaque vermelho e uma mensagem de rastro.
+- O mapa atual é um canvas abstrato com setores de jogo, não um mapa geográfico real de bairros de Belo Horizonte. Os nomes/setores são rótulos provisórios e precisam ser substituídos por polígonos reais quando o mapa urbano for integrado.
+- Limitação importante: a lógica está no protótipo local e usa um único sobrevivente simulado. Não identifica outros jogadores reais na sala P2P, pois a sincronização de posição multiplayer ainda não existe. Habilidades também ainda não são transmitidas pela rede.
+- Alteração não testada em sessão de navegador com vários clientes; os cinco minutos são medidos pelo tempo decorrido da aba em execução.
