@@ -66,3 +66,10 @@
 - Atualizado `site/styles.css` para área de jogo responsiva e comandos touch.
 - O protótipo é funcional em canvas 2D, mas não é a versão 3D realista, não contém multiplayer e não foi testado em dispositivo/navegador nesta sessão.
 - Próxima etapa: testar execução real em navegador e então substituir a IA simples por percepção com obstáculos/estados e avançar o mapa 3D após a prova de engine.
+
+
+## 2026-12-18 — Navegação da IA e corrida
+- Substituída a perseguição em linha reta por busca de caminho em grade (BFS), permitindo contornar paredes e obstáculos.
+- Adicionada corrida com SHIFT/ESPAÇO e fôlego que diminui ao correr e recupera ao caminhar/parar.
+- HUD atualizado para mostrar o fôlego restante.
+- Alterações ainda dependem de teste no navegador; IA segue simples, sem percepção visual ou estados avançados.
