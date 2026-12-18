@@ -172,3 +172,10 @@
 - Avatares continuam sendo modelos humanos procedurais simples (cabeça, tronco, braços e pernas), sem modelos realistas, roupas detalhadas ou animações de caminhada/corrida. A cena não é uma reconstrução geográfica/arquitetônica exata da Praça Sete; é um cenário 3D conceitual para validar linguagem visual e câmera.
 - O Cine Theatro Brasil continua como visualização separada quando o modo espectador está desligado.
 - Commit: 6b20332a0cb453c0610d08f7b21bfcf742001f82. Aguardando validação/publicação pelo GitHub Actions.
+
+
+## 2026-12-18 — Avatares procedurais e ciclo de movimento 3D
+- Refinados os avatares do modo espectador com silhueta humana em partes (cabeça, cabelo, pescoço, tronco, roupa, braços, mãos, pernas e botas), em vez de cápsulas simples.
+- Adicionado ciclo procedural de braços e pernas baseado no deslocamento recebido entre snapshots; o movimento é uma animação simplificada, não captura de movimento nem animação realista.
+- Ainda faltam modelos humanos GLB licenciados, rig profissional, animações dedicadas de caminhada/corrida/captura e integração completa dos controles em 3D. A cena é uma etapa visual experimental.
+- Commit de código: a23b78cea9d086b8308c4c0233c41f1ea729b31f.
