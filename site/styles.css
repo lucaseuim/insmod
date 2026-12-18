@@ -14,3 +14,5 @@
 .killer-skills .actions{margin-top:16px}.killer-skills button:disabled{opacity:.45}
 
 .medkit-actions{align-items:center;gap:14px}.medkit-actions button:disabled{opacity:.42;cursor:not-allowed}#health-state{color:#f0b2a6}
+
+.window-actions{align-items:center;gap:12px}.window-actions button:disabled{opacity:.4;cursor:not-allowed}
