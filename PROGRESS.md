@@ -73,3 +73,10 @@
 - Adicionada corrida com SHIFT/ESPAÇO e fôlego que diminui ao correr e recupera ao caminhar/parar.
 - HUD atualizado para mostrar o fôlego restante.
 - Alterações ainda dependem de teste no navegador; IA segue simples, sem percepção visual ou estados avançados.
+
+
+## 2026-12-18 — Otimização de desempenho da demo web
+- Fundo estático (grade, obstáculos e saída) agora é desenhado uma vez e reutilizado como camada em cache, em vez de redesenhado a cada frame.
+- Renderização visual limitada a aproximadamente 30 FPS para reduzir carga em celulares; simulação mantém delta de tempo e o cronômetro passou a usar tempo real decorrido.
+- Busca de caminho do perseguidor passou a ser recalculada em intervalo de 450 ms, em vez de dezenas de vezes por segundo.
+- Alterações enviadas ao GitHub; ainda precisam de teste no aparelho/navegador do usuário para medir o ganho real.
