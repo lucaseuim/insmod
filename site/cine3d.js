@@ -31,7 +31,16 @@ if(canvas){
  const streetMat=mat('#171b1e',.22,.18),sidewalkMat=mat('#66645d',.88),concrete=mat('#77736b'),facadeA=mat('#5b5148'),facadeB=mat('#777064'),windowMat=new THREE.MeshStandardMaterial({color:'#c1a77a',emissive:'#d59b4e',emissiveIntensity:.55,roughness:.35}),shopRed=new THREE.MeshStandardMaterial({color:'#9d2925',roughness:.55}),whiteLine=mat('#c9c3b0',.5);
  function streetBox(w,h,d,m,x,y,z){return box(w,h,d,m,x,y,z,spectatorWorld)}
  const road=new THREE.Mesh(new THREE.PlaneGeometry(54,38),streetMat);road.rotation.x=-Math.PI/2;road.position.set(0,.03,0);road.receiveShadow=true;spectatorWorld.add(road);
+ // Textura procedural de asfalto: granulação, remendos e marcas de pneus para quebrar o aspecto geométrico liso.
+ const asphaltCanvas=document.createElement('canvas');asphaltCanvas.width=512;asphaltCanvas.height=512;
+ const ac=asphaltCanvas.getContext('2d');ac.fillStyle='#343a3c';ac.fillRect(0,0,512,512);
+ for(let i=0;i<14500;i++){const v=35+Math.random()*55;ac.fillStyle='rgba('+Math.floor(v)+','+Math.floor(v+2)+','+Math.floor(v+4)+','+(Math.random()*.24)+')';const size=Math.random()*2.8+.3;ac.fillRect(Math.random()*512,Math.random()*512,size,size)}
+ for(let i=0;i<16;i++){ac.strokeStyle='rgba(8,12,14,.18)';ac.lineWidth=Math.random()*5+1;ac.beginPath();const y=Math.random()*512;ac.moveTo(0,y);ac.bezierCurveTo(150,y-12,330,y+15,512,y+Math.random()*22-11);ac.stroke()}
+ const asphaltTexture=new THREE.CanvasTexture(asphaltCanvas);asphaltTexture.wrapS=asphaltTexture.wrapT=THREE.RepeatWrapping;asphaltTexture.repeat.set(3,2);asphaltTexture.colorSpace=THREE.SRGBColorSpace;streetMat.map=asphaltTexture;streetMat.bumpMap=asphaltTexture;streetMat.bumpScale=.11;streetMat.needsUpdate=true;
  const wetSheen=new THREE.Mesh(new THREE.PlaneGeometry(54,38),new THREE.MeshBasicMaterial({color:0x35444a,transparent:true,opacity:.12,depthWrite:false}));wetSheen.rotation.x=-Math.PI/2;wetSheen.position.set(0,.045,0);spectatorWorld.add(wetSheen);
+ // Poças rasas refletem a luz dos postes sobre o asfalto.
+ const puddleMat=new THREE.MeshPhysicalMaterial({color:0x60747a,metalness:.48,roughness:.12,transparent:true,opacity:.34,clearcoat:1,clearcoatRoughness:.08,depthWrite:false});
+ for(let i=0;i<34;i++){const w=1+Math.random()*3.2,d=.25+Math.random()*.85;const puddle=new THREE.Mesh(new THREE.CircleGeometry(1,20),puddleMat);puddle.rotation.x=-Math.PI/2;puddle.scale.set(w,d,1);puddle.position.set((Math.random()-.5)*49,.058+i*.0001,(Math.random()-.5)*17);spectatorWorld.add(puddle)}
  for(const z of [-10,10]){const sidewalk=new THREE.Mesh(new THREE.BoxGeometry(54,.35,5),sidewalkMat);sidewalk.position.set(0,.18,z);sidewalk.receiveShadow=true;spectatorWorld.add(sidewalk);for(let x=-25;x<26;x+=2.5){const seam=new THREE.Mesh(new THREE.BoxGeometry(.035,.012,4.8),mat('#494943'));seam.position.set(x,.37,z);spectatorWorld.add(seam)}}
  for(const x of [-21,-14,-7,0,7,14,21]){const stripe=new THREE.Mesh(new THREE.BoxGeometry(1.05,.035,.18),whiteLine);stripe.position.set(x,.07,6.7);spectatorWorld.add(stripe)}
  // Fachadas altas do centro, com janelas acesas e comércio no térreo.
@@ -42,6 +51,10 @@ if(canvas){
  // Farmácia de esquina, inspirada no comércio real da região central.
  const pharmacy=new THREE.Mesh(new THREE.BoxGeometry(8.1,1.15,.24),shopRed);pharmacy.position.set(14,4.1,-10.35);spectatorWorld.add(pharmacy);
  const pharmacyCanvas=document.createElement('canvas');pharmacyCanvas.width=512;pharmacyCanvas.height=96;const pc=pharmacyCanvas.getContext('2d');pc.fillStyle='#fff';pc.font='bold 54px Arial';pc.textAlign='center';pc.fillText('DROGARIA',256,66);const pharmacyTex=new THREE.CanvasTexture(pharmacyCanvas);pharmacyTex.colorSpace=THREE.SRGBColorSpace;const pharmacySign=new THREE.Mesh(new THREE.PlaneGeometry(7.8,1.05),new THREE.MeshBasicMaterial({map:pharmacyTex,transparent:true}));pharmacySign.position.set(14,4.1,-10.2);spectatorWorld.add(pharmacySign);
+ // Semáforos e placas de rua para dar escala urbana à avenida.
+ for(const x of [-17,19]){const pole=new THREE.Mesh(new THREE.CylinderGeometry(.07,.09,4.6,8),mat('#202629',.4,.6));pole.position.set(x,2.3,5.9);spectatorWorld.add(pole);const head=new THREE.Mesh(new THREE.BoxGeometry(.48,1.12,.38),mat('#171b1c'));head.position.set(x,4.55,5.9);spectatorWorld.add(head);for(let j=0;j<3;j++){const lamp=new THREE.Mesh(new THREE.CircleGeometry(.13,14),new THREE.MeshBasicMaterial({color:[0xd84b42,0xd5a34d,0x54a66d][j]}));lamp.position.set(x,4.88-j*.33,5.695);spectatorWorld.add(lamp)}}
+ const signPost=new THREE.Mesh(new THREE.CylinderGeometry(.045,.055,3.4,8),mat('#353b3d',.45,.6));signPost.position.set(-25,1.7,3.6);spectatorWorld.add(signPost);
+ const streetSign=new THREE.Mesh(new THREE.BoxGeometry(2.5,.58,.09),mat('#244b43',.55));streetSign.position.set(-24,3.35,3.6);spectatorWorld.add(streetSign);
  // Obelisco central como referência visual da Praça Sete.
  const obeliskBase=new THREE.Mesh(new THREE.BoxGeometry(1.5,.65,1.5),concrete);obeliskBase.position.set(-20,.34,-3);spectatorWorld.add(obeliskBase);
  const obelisk=new THREE.Mesh(new THREE.CylinderGeometry(.08,.48,8,4),mat('#a69b83'));obelisk.position.set(-20,4.55,-3);obelisk.castShadow=true;spectatorWorld.add(obelisk);
