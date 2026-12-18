@@ -164,3 +164,11 @@
 - Os jogadores recebidos pela sala são representados por avatares 3D provisórios; o selecionado recebe um marcador e a câmera acompanha sua posição com suavização. O usuário pode arrastar a tela para orbitar a câmera.
 - Ao sair do modo espectador, a visualização retorna ao modelo 3D do Cine Theatro Brasil.
 - Limitações: os avatares são cápsulas provisórias, não personagens animados; o cenário é uma arena de blocos, não a cidade final; a posição depende do snapshot P2P experimental e não há interpolação de movimento de alta qualidade. Ainda precisa de teste em dispositivos reais com dois ou mais clientes.
+
+
+## 2026-12-18 — Praça Sete 3D chuvosa (câmera de espectador)
+- Substituída a arena geométrica provisória exibida no modo espectador por uma cena urbana 3D procedural inspirada na referência enviada: pista molhada com brilho/reflexo, calçadas, fachadas altas com janelas iluminadas, lojas, letreiro de drogaria, postes com luzes e obelisco.
+- Adicionada chuva animada e câmera em terceira pessoa que acompanha o sobrevivente selecionado.
+- Avatares continuam sendo modelos humanos procedurais simples (cabeça, tronco, braços e pernas), sem modelos realistas, roupas detalhadas ou animações de caminhada/corrida. A cena não é uma reconstrução geográfica/arquitetônica exata da Praça Sete; é um cenário 3D conceitual para validar linguagem visual e câmera.
+- O Cine Theatro Brasil continua como visualização separada quando o modo espectador está desligado.
+- Commit: 6b20332a0cb453c0610d08f7b21bfcf742001f82. Aguardando validação/publicação pelo GitHub Actions.
