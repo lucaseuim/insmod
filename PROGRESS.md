@@ -94,3 +94,10 @@
 - A visualização permite girar o edifício por arrasto e aproximar/afastar com rolagem; o modelo é renderizado em WebGL e carrega Three.js pelo CDN jsDelivr.
 - Trata-se de um modelo 3D estilizado criado a partir da foto de referência, não de uma reconstrução arquitetônica medida nem ainda de uma integração com a arena jogável 2D.
 - A renderização depende de WebGL e conexão ao CDN; ainda precisa ser testada em navegadores/dispositivos reais.
+
+
+## 2026-12-18 — Entrada para jogar com amigos e controles de áudio
+- Hero do site agora oferece acesso direto a jogar sozinho, jogar com amigos e configurar áudio.
+- Seção de áudio inclui ativação/desativação, controle de volume e sons sintetizados localmente com Web Audio API (ambiente contínuo, efeito ao coletar fusível e efeito ao ser capturado); não depende de arquivos de música externos.
+- Seção de amigos ficou mais destacada com atalhos para criar partida e voltar ao modo solo; mantém o cadastro e sorteio local já existentes.
+- Limitação explícita: ainda não há multiplayer de rede em tempo real, convites sincronizados ou chat de voz entre aparelhos. A sala atual é apenas uma prévia local.
