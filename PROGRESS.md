@@ -108,3 +108,11 @@
 - Anfitrião cria sala e compartilha seu ID; amigos informam nome e ID para entrar de outros aparelhos. Lista de participantes atualiza em rede, com limite de cinco jogadores.
 - Anfitrião sorteia o assassino; cada participante recebe somente o próprio papel por mensagem direta.
 - Limitação: isto implementa sala online e sorteio, não sincronização da partida em tempo real. O personagem, inimigo, mapa e objetivos ainda rodam apenas no aparelho local. A conexão depende do serviço público PeerJS e de navegadores compatíveis com WebRTC; requer teste prático em redes/dispositivos distintos.
+
+
+## 2026-12-18 — Lobby online com confirmação de prontidão
+- Adicionado botão de prontidão para anfitrião e convidados; a lista da sala diferencia participantes prontos e aguardando.
+- O anfitrião recebe os estados de prontidão pela conexão P2P e só pode iniciar/sortear quando todos os participantes conectados confirmarem.
+- O sorteio agora envia o evento coordenado de início e o papel individual para cada convidado; a interface bloqueia alterações de prontidão após o início.
+- Escopo entregue: coordenação de lobby e evento de início. **Ainda não existe sincronização de posição, física, inimigo, fusíveis, cronômetro ou resultado da partida**; o canvas 2D continua sendo simulação local em cada dispositivo.
+- Não foi possível executar teste real com dois aparelhos/navegadores nesta sessão. O PeerJS depende de conectividade externa e WebRTC.
