@@ -179,3 +179,11 @@
 - Adicionado ciclo procedural de braços e pernas baseado no deslocamento recebido entre snapshots; o movimento é uma animação simplificada, não captura de movimento nem animação realista.
 - Ainda faltam modelos humanos GLB licenciados, rig profissional, animações dedicadas de caminhada/corrida/captura e integração completa dos controles em 3D. A cena é uma etapa visual experimental.
 - Commit de código: a23b78cea9d086b8308c4c0233c41f1ea729b31f.
+
+
+## 2026-12-18 — Detalhamento visual da Praça Sete 3D
+- Adicionada textura procedural de asfalto com granulação, variações e marcas; material recebe mapa de relevo leve.
+- Adicionadas poças com material físico brilhante para sugerir reflexos de iluminação no piso molhado.
+- Acrescentados semáforos e placa urbana para reforçar escala e leitura de rua.
+- Continua sendo uma cena procedural estilizada: não usa fotogrametria, texturas fotográficas da Praça Sete nem modelos 3D licenciados de edifícios/personagens. A aparência foi enriquecida, mas ainda não equivale ao screenshot realista de referência.
+- Commit da cena: 95aa5b9fe36659cfeab7362c94db34168f02fa06.
