@@ -138,3 +138,12 @@
 - O primeiro salto quebra o vidro e atravessa a abertura, consumindo mais fôlego; depois de quebrada, a janela continua atravessável e o botão permite saltar novamente com custo menor.
 - A colisão da janela bloqueia a passagem enquanto o vidro está intacto e deixa de bloquear após a quebra. A janela volta ao estado intacto ao reiniciar a partida.
 - É uma mecânica experimental local da demo; ainda não sincroniza o estado da janela entre jogadores online e não é uma janela 3D física.
+
+
+
+## 2026-12-18 — Primeira etapa de sincronização P2P e base do modo espectador
+- A sala agora retransmite estados de posição dos participantes conectados: o anfitrião agrega as posições e envia snapshots aos clientes aproximadamente a cada 100 ms.
+- O canvas mostra os outros sobreviventes conectados e destaca o participante selecionado para espectar.
+- Quando o jogador conectado é capturado ou o tempo acaba, abre-se a área de espectador com seletor de sobreviventes ainda ativos.
+- Limitação desta etapa: trata-se de sincronização de posição/estado de vida para visualização no mapa 2D. A lógica de movimento, assassino, fusíveis, janela, kit médico, cronômetro e vitória ainda não é autoritativa e compartilhada; cada aparelho ainda executa sua própria simulação local. O seletor acompanha a posição recebida, mas não é ainda uma câmera individual 3D nem um multiplayer completo.
+- Não houve teste com múltiplos dispositivos nesta alteração; é necessário validar a conexão P2P em navegadores e redes diferentes antes de considerar esta etapa aprovada.
